@@ -17,6 +17,10 @@ tags:
   - "kubernetes"
 aliases:
   - /2026/post-quantum-homelab
+cover:
+  image: "cover.png"
+  alt: "A glowing teal lattice between two server stacks, with amber and teal traces running across the circuit board."
+  relative: true
 ---
 
 --------------------------------------------------
