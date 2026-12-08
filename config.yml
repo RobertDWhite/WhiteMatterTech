@@ -82,7 +82,7 @@ params:
 #      imageWidth: 120 # custom size
 #      imageHeight: 120 # custom size
     env: production # to enable google analytics, opengraph, twitter-cards and schema.
-    #description: "Theme PaperMod - https://github.com/adityatelange/hugo-PaperMod"
+    description: "Homelab, self-hosting, and cybersecurity write-ups by Robert D. White: Kubernetes, networking, SDR, MCP servers, and the infrastructure behind them."
     author: Robert D. White
     # author: ["Me", "You"] # multiple authors
     defaultTheme: dark
