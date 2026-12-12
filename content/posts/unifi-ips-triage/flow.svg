@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1156" viewBox="0 0 700 1156" role="img" aria-labelledby="title description">
+  <title id="title">UniFi IPS triage and operator review</title>
+  <desc id="description">A UniFi collector polls the gateway and logs events to Loki. The IPS alert and optional sources lead to n8n grouping by public source address. RDAP, MISP, IntelOwl, and Yeti enrich the alert. Qwen on local vLLM writes an assessment, which Hookshot posts to Matrix. A person can leave it on watch or confirm an action to apply a temporary block or suppress repeat alerts.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #1c292b; }
+      .head { font-size: 29px; font-weight: 700; }
+      .body { font-size: 22px; fill: #34484b; }
+      .key { font-size: 18px; font-weight: 700; letter-spacing: 2px; fill: #28645c; }
+      .decision { fill: #85582f; }
+      .node { fill: #fbfefd; stroke: #8cafa8; stroke-width: 2; }
+      .line { fill: none; stroke: #28645c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .next { fill: none; stroke: #85582f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="700" height="1156" rx="28" fill="#eef4f1"/>
+
+  <path class="line" d="M183 142 V162 H237 V184"/>
+  <path class="line" d="M517 142 V162 H463 V184" stroke-dasharray="6 7"/>
+  <path class="line" d="M350 300 V331"/>
+  <path class="line" d="M350 467 V498"/>
+  <path class="line" d="M350 614 V645"/>
+  <path class="next" d="M350 761 V792"/>
+  <path class="next" d="M350 922 V946 H183 V970"/>
+  <path class="next" d="M350 922 V946 H517 V970"/>
+  <path class="line" d="M231 176 L237 183 L243 176 M457 176 L463 183 L469 176 M344 323 L350 330 L356 323 M344 490 L350 497 L356 490 M344 637 L350 644 L356 637"/>
+  <path class="next" d="M344 784 L350 791 L356 784 M177 962 L183 969 L189 962 M511 962 L517 969 L523 962"/>
+
+  <rect class="node" x="26" y="24" width="314" height="118" rx="16"/>
+  <text class="head" x="47" y="63">UniFi IPS</text>
+  <text class="body" x="47" y="96">Collector polls the gateway</text>
+  <text class="body" x="47" y="124">and logs events to Loki.</text>
+
+  <rect x="360" y="24" width="314" height="118" rx="16" fill="#eef4f1" stroke="#799b94" stroke-width="2" stroke-dasharray="7 6"/>
+  <text class="head" x="381" y="63">Other inputs</text>
+  <text class="body" x="381" y="96">Alertmanager, CrowdSec,</text>
+  <text class="body" x="381" y="124">and Envoy access logs</text>
+
+  <rect class="node" x="74" y="184" width="552" height="116" rx="16"/>
+  <text class="key" x="102" y="216">01  ·  N8N INTAKE</text>
+  <text class="head" x="102" y="253">Group events by source IP</text>
+  <text class="body" x="102" y="281">Track sightings and suppress repeats.</text>
+
+  <rect class="node" x="74" y="331" width="552" height="136" rx="16"/>
+  <text class="key" x="102" y="363">02  ·  LOOKUPS</text>
+  <text class="head" x="102" y="400">Enrich the address</text>
+  <text class="body" x="102" y="431">RDAP → MISP → IntelOwl → Yeti</text>
+  <text class="body" x="102" y="457">Keep no matches and errors distinct.</text>
+
+  <rect class="node" x="74" y="498" width="552" height="116" rx="16"/>
+  <text class="key" x="102" y="530">03  ·  LOCAL INFERENCE</text>
+  <text class="head" x="102" y="567">Qwen4 via vLLM</text>
+  <text class="body" x="102" y="595">Summary, recommendation, confidence</text>
+
+  <rect class="node" x="74" y="645" width="552" height="116" rx="16"/>
+  <text class="key" x="102" y="677">04  ·  NOTIFICATION</text>
+  <text class="head" x="102" y="714">Hookshot → Matrix</text>
+  <text class="body" x="102" y="742">Evidence and action links in one message</text>
+
+  <rect x="74" y="792" width="552" height="130" rx="16" fill="#fffbf5" stroke="#c29b70" stroke-width="2"/>
+  <text class="key decision" x="102" y="824">05  ·  OPERATOR REVIEW</text>
+  <text class="head" x="102" y="861">Review the alert</text>
+  <text class="body" x="102" y="894">To act, open a signed n8n link and confirm.</text>
+
+  <rect x="26" y="970" width="314" height="116" rx="16" fill="#fffbf5" stroke="#c29b70" stroke-width="2"/>
+  <text class="head" x="47" y="1009">Block 30d</text>
+  <text class="body" x="47" y="1041">Update UniFi IPv4 group.</text>
+  <text class="body" x="47" y="1069">Log and expire the block.</text>
+
+  <rect x="360" y="970" width="314" height="116" rx="16" fill="#fffbf5" stroke="#c29b70" stroke-width="2"/>
+  <text class="head" x="381" y="1009">Ignore 7d</text>
+  <text class="body" x="381" y="1041">Suppress repeat notices.</text>
+  <text class="body" x="381" y="1069">Firewall stays unchanged.</text>
+
+  <text class="body" x="350" y="1129" text-anchor="middle">Leave on watch: no firewall change.</text>
+</svg>
