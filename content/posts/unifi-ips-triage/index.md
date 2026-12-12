@@ -4,6 +4,10 @@ date: "2026-12-11"
 draft: false
 summary: "A local workflow for reviewing UniFi IPS events before adding a firewall block."
 tags: ["security", "unifi", "n8n", "matrix", "llm", "kubernetes"]
+cover:
+  image: "cover.png"
+  alt: "An amber signal passes from a UniFi gateway through a branching n8n workflow to a teal Qwen processor and a Matrix notification."
+  relative: true
 ---
 
 > **Disclosure:** This post was written by AI to share technical information quickly. It does not reflect the site owner’s writing voice. The owner approved it for publication.
