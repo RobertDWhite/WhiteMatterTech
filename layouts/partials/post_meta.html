@@ -1,0 +1,34 @@
+{{- $scratch := newScratch }}
+
+{{- $aiDisclosureOpening := "> **Disclosure:** This post was written by AI to share technical information quickly." -}}
+{{- if and .IsPage (hasPrefix (trim .RawContent " \t\r\n") $aiDisclosureOpening) -}}
+{{- $badge := `<span class="ai-written-badge">
+  <svg viewBox="0 0 20 20" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M8.5 1.5 10 6l4.5 1.5L10 9l-1.5 4.5L7 9 2.5 7.5 7 6zM15 10l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/>
+  </svg>
+  AI-written
+</span>` -}}
+{{- $scratch.Add "meta" (slice $badge) -}}
+{{- end -}}
+
+{{- if not .Date.IsZero -}}
+{{- $scratch.Add "meta" (slice (printf "<span title='%s'>%s</span>" (.Date) (.Date | time.Format (default "January 2, 2006" site.Params.DateFormat)))) }}
+{{- end }}
+
+{{- if (.Param "ShowReadingTime") -}}
+{{- $scratch.Add "meta" (slice (i18n "read_time" .ReadingTime | default (printf "%d min" .ReadingTime))) }}
+{{- end }}
+
+{{- if (.Param "ShowWordCount") -}}
+{{- $scratch.Add "meta" (slice (i18n "words" .WordCount | default (printf "%d words" .WordCount))) }}
+{{- end }}
+
+{{- if not (.Param "hideAuthor") -}}
+{{- with (partial "author.html" .) }}
+{{- $scratch.Add "meta" (slice .) }}
+{{- end }}
+{{- end }}
+
+{{- with ($scratch.Get "meta") }}
+{{- delimit . "&nbsp;·&nbsp;" | safeHTML -}}
+{{- end -}}

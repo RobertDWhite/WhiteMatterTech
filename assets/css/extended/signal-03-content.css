@@ -167,6 +167,25 @@
     color: var(--wm-faint);
 }
 
+.ai-written-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28em;
+    padding: 0.14em 0.55em 0.14em 0.42em;
+    border: 1px solid var(--wm-signal-dim);
+    border-radius: 999px;
+    background: linear-gradient(115deg, var(--wm-signal-ghost), color-mix(in srgb, var(--wm-signal-2) 12%, transparent));
+    color: var(--wm-signal);
+    font-weight: 600;
+    line-height: 1.25;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.ai-written-badge svg {
+    flex: none;
+}
+
 .entry-cover {
     border-radius: var(--radius);
     overflow: hidden;
