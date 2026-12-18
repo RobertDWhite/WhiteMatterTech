@@ -80,7 +80,6 @@ Congrats! I hope that, if you made it this far, you have a working setup. If not
 
 ## Related Posts
 
-- [A Roadmap to a Rewarding Career in Cybersecurity: A Guide for Beginners](/posts/cybersecurity-career/) — where this kind of tooling fits in a security career.
 - [Manage Linux Logs on AlienVault OSSIM](/posts/managing-linux-logs-ossim/) — the detection side of the same discipline.
 - [How to Run AlienVault OSSIM as a VM on Unraid](/posts/how-to-run-alienvault-ossim-as-a-vm-on-unraid/) — building the lab to test findings like these against.
 - [How to Harden Your Network Security for Your In-Home Web Hosting](/posts/network-hardening-webhosting/) — reducing the surface these credentials protect.

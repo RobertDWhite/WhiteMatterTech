@@ -95,5 +95,4 @@ Related tutorials:
 - [USB Flash Drive for Lab/Boot Media](https://amzn.to/3tQsAtl)
 
 Related tutorials:
-- [Cybersecurity Career Roadmap](/posts/cybersecurity-career/)
 - [Tails OS with Encrypted Persistence on Unraid](/posts/tails-os-with-encrypted-persistence-on-unraid-as-a-vm/)

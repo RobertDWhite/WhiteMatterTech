@@ -91,7 +91,6 @@ Please share your experiences with digital transformation. Let me know how you h
 ## Related Posts
 
 - [A Quick Note on Leading Geographically Dispersed Teams](/posts/a-quick-note-on-leading-geographically-dispersed-teams/) — leading the distributed teams that carry out transformation work.
-- [A Roadmap to a Rewarding Career in Cybersecurity: A Guide for Beginners](/posts/cybersecurity-career/) — staffing the security side of the same organization.
 - [How To Do An In-Place Upgrade To Windows Server 2022](/posts/how-to-do-an-in-place-upgrade-to-windows-server-2022/) — the unglamorous maintenance work these programs tend to under-budget.
 
 

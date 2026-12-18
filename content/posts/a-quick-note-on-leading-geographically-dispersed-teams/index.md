@@ -29,7 +29,6 @@ Finally, researchers emphasize the importance of empowering leadership for virtu
 ## Related Posts
 
 - [Unlocking Digital Transformation: The Crucial Role of IT Services](/posts/digital-transformation/) — the organizational side of the same problem: why IT services decide whether change actually lands.
-- [A Roadmap to a Rewarding Career in Cybersecurity: A Guide for Beginners](/posts/cybersecurity-career/) — another people-first piece, aimed at the person joining the team rather than the one leading it.
 - [Usability Evaluations: Findability](/posts/usability-evaluations-findability/) — more literature-backed analysis, applied to interfaces instead of teams.
 
 

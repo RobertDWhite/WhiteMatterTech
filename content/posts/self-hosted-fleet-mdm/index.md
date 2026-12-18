@@ -88,7 +88,6 @@ Writing configuration directly into an application's database generalizes badly,
 - [Ten MCP Servers for Ten Self-Hosted Apps: One Pattern](/posts/mcp-server-fleet/) — the MCP server written against this deployment.
 - [GitOps DNS: Managing Four Technitium Replicas From One Encrypted Secret](/posts/gitops-dns-technitium/) — the same Kustomize, SOPS, and ArgoCD conventions on a smaller app.
 - [How To Do An In-Place Upgrade To Windows Server 2022](/posts/how-to-do-an-in-place-upgrade-to-windows-server-2022/) — the manual version of the patching this replaces.
-- [A Roadmap to a Rewarding Career in Cybersecurity: A Guide for Beginners](/posts/cybersecurity-career/) — why endpoint visibility is worth the six patches.
 
 
 > As always, if you have any questions, feel free to start a [Discussion on GitHub](https://github.com/RobertDWhite/WhiteMatterTech/discussions), [submit a GitHub PR](https://github.com/RobertDWhite/WhiteMatterTech/pulls) to recommend changes/fixes in the article, or reach out to me directly at [robert@whitematter.tech](mailto:robert@whitematter.tech).
