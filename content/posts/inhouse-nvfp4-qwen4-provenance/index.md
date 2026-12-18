@@ -29,13 +29,13 @@ aliases:
 --------------------------------------------------
 # Introduction
 
-On December 3, Cyera published research showing that a few neurons in a model's first layer can carry a hidden prompt injection. I read it with an uncomfortable question in mind: could I prove that the model behind my own coding agents had not been altered in this way? The honest answer was no.
+On December 3, [Cyera published research](https://www.cyera.com/research/phantom-injection-hidden-prompts-inside-model-weights) showing that a few neurons in a model's first layer can carry a hidden prompt injection. I read it with an uncomfortable question in mind: could I prove that the model behind my own coding agents had not been altered in this way? The honest answer was no.
 
 Since December 5, my homelab had served an uncensored NVFP4 build of Qwen4-35B-A3B on two machines, an NVIDIA DGX Spark (GB10) and a host with an RTX 5090. I had called that checkpoint locally built. On inspection, most of its bytes came from a community quantized repository, and the commit I had pinned in that repository no longer existed. Its owner had force-pushed the history away. I was serving weights I could neither reproduce nor compare against any official reference, and the same endpoint backs OpenCode and several other agents that run commands on my machines.
 
 I therefore rebuilt the model from Qwen's official BF16 release, `Qwen/Qwen4-35B-A3B` at revision `c93e56b8`, with a pipeline in which every tensor is either derived by a script from the official weights or belongs to a small, documented edit that I measured myself. The rebuild took one evening, kept the GB10 offline for 42 minutes, and has served production traffic on both GPUs since 23:28 EST on December 17.
 
-This post has three parts. The first explains what Cyera demonstrated and why it changed my view of the checkpoint I was running. The second describes the engineering: refusal-direction measurement, a rank-2 weight edit, streaming NVFP4 and MXFP8 quantization with NVIDIA ModelOpt, and tensor-level verification. The third is a tutorial that a reader can follow from an ordinary shell, without AI agents, together with the gotchas I encountered and the benchmark results from both machines.
+This post has three parts. The first explains [what Cyera demonstrated](https://www.cyera.com/research/phantom-injection-hidden-prompts-inside-model-weights) and why it changed my view of the checkpoint I was running. The second describes the engineering: refusal-direction measurement, a rank-2 weight edit, streaming NVFP4 and MXFP8 quantization with NVIDIA ModelOpt, and tensor-level verification. The third is a tutorial that a reader can follow from an ordinary shell, without AI agents, together with the gotchas I encountered and the benchmark results from both machines.
 
 --------------------------------------------------
 # What Cyera Demonstrated
@@ -44,7 +44,7 @@ Cyera's post, [*Phantom Injection: Hidden Prompt Injection in LLM Weights*](http
 
 The test target was the real system prompt of the OpenCode coding agent, served from a 4-bit quantization of the edited model. Across 30 coding tasks, the hidden instruction ran on **12 of 30** tasks when the trigger word appeared in the task, against 16 of 30 when the same sentence was written into the system prompt as plain text. Without the trigger it fired on none of the 30, and task pass rates stayed close to those of the untouched model. The author calls the 12-versus-16 gap not significant: the weight edit was roughly as effective as writing the instruction into the prompt itself.
 
-The scope deserves precision. This is a proof of concept on one model, one agent, one prompt and one payload. Cyera does not report it as an attack observed in the wild, and it is a Qwen3 result; it says nothing directly about Qwen4. Its recommendations are modest: use open-weight models from vendors you trust, pay attention to where downloads come from, and compare a model against its original when you can. The post notes that few security teams take that last step.
+The scope deserves precision. This is a proof of concept on one model, one agent, one prompt and one payload. [Cyera does not report it](https://www.cyera.com/research/phantom-injection-hidden-prompts-inside-model-weights) as an attack observed in the wild, and it is a Qwen3 result; it says nothing directly about Qwen4. Its recommendations are modest: use open-weight models from vendors you trust, pay attention to where downloads come from, and compare a model against its original when you can. The post notes that few security teams take that last step.
 
 That last point is the one that applied to me. Comparison against an original requires an original, and my checkpoint had none.
 
@@ -61,7 +61,7 @@ An inventory of the old checkpoint, `Qwen4-35B-A3B-NVFP4-uncensored-2dcbb0b`, sh
 
 Two facts made the base impossible to audit. The first is that the pinned revision was gone: the Hugging Face API answered `Invalid rev id` for commit `2dcbb0b`, and the repository's history now begins on December 7 with a commit describing a work-in-progress checkpoint. The second is that the base was produced by quantization-aware distillation (QAD), which trains the weights after quantizing them. Quantizing the official BF16 weights myself could never reproduce trained weights; when I compared them on December 5, only about 87% of my round-to-nearest 4-bit codes matched the community codes. A tampered tensor and a distilled tensor would look identical under any comparison I could run.
 
-A layer-0 edit of the kind Cyera described would live precisely in the shards I had taken unchanged from a third party. I have no evidence that anything was wrong with them. The difficulty is that I had no way to show it.
+A layer-0 edit of the kind [Cyera described](https://www.cyera.com/research/phantom-injection-hidden-prompts-inside-model-weights) would live precisely in the shards I had taken unchanged from a third party. I have no evidence that anything was wrong with them. The difficulty is that I had no way to show it.
 
 The OpenUncensored delta was a smaller concern. It is rank 2 per tensor, it touches only the output side of 78 residual writers, and I had verified its effect. It was nonetheless someone else's measurement, and I decided to replace it with directions measured from my own prompts.
 
@@ -755,7 +755,7 @@ The rebuild narrows the trust I extend to third parties. It does not eliminate t
 - **Quantized tensors cannot be byte-compared.** Each NVFP4 and MXFP8 tensor is a deterministic function of the official tensor and, for edited writers, of a 1.3 MB edit file. Anyone holding the source, the edit and the scripts can regenerate them and compare. That reproducibility is what the old checkpoint lacked.
 - **The model is uncensored by design.** It answers requests that the stock model refuses, and it serves only my own clients on my own network. Provenance addresses tampering; it does nothing to make an uncensored model appropriate for untrusted users.
 
-Cyera's recommendation to use weights from vendors you trust is sound, but it leaves a gap in practice. Most people who run quantized models locally download them from community publishers, because the official release is too large for their hardware or lacks the format their GPU runs best. The quantized file is the artifact that executes, and it is usually the one with the weakest provenance. For a model that drives agents with shell access, I now treat a reproducible build from official weights as the minimum standard.
+[Cyera's recommendation](https://www.cyera.com/research/phantom-injection-hidden-prompts-inside-model-weights) to use weights from vendors you trust is sound, but it leaves a gap in practice. Most people who run quantized models locally download them from community publishers, because the official release is too large for their hardware or lacks the format their GPU runs best. The quantized file is the artifact that executes, and it is usually the one with the weakest provenance. For a model that drives agents with shell access, I now treat a reproducible build from official weights as the minimum standard.
 
 --------------------------------------------------
 # Wrapping Up
