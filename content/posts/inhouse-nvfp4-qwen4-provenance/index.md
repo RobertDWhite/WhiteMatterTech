@@ -24,6 +24,10 @@ tags:
   - "kubernetes"
 aliases:
   - /2026/inhouse-nvfp4-qwen4-provenance
+cover:
+  image: "cover.png"
+  alt: "An amber path connects one node in each of five teal neural network layers."
+  relative: true
 ---
 
 --------------------------------------------------
