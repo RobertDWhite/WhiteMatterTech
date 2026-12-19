@@ -57,7 +57,7 @@ The deployment acquired a second purpose over those three years. I now talk to t
 
 # The Stack
 
-Everything lives in one `matrix` namespace and is deployed by a single ArgoCD Application that points at one Kustomize directory:
+Everything lives in one namespace and is deployed by a single ArgoCD Application that points at one Kustomize directory. The deployment names and identifiers in the configuration examples are illustrative:
 
 ```yaml
 apiVersion: argoproj.io/v1alpha1
@@ -68,12 +68,12 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: git@github.com:RobertDWhite/whitehouse-rke2.git
+    repoURL: https://git.example.org/ops/infrastructure.git
     targetRevision: main
-    path: matrix-stack
+    path: apps/matrix
   destination:
     server: https://kubernetes.default.svc
-    namespace: matrix
+    namespace: example-matrix
   syncPolicy:
     automated:
       prune: true
@@ -145,12 +145,12 @@ Homeserver configuration establishes the server's identity at the outset. `serve
 
 ## Naming and Delegation
 
-My `server_name` is `white.fm`. Synapse runs at `matrix.white.fm`. User identifiers read `@robert:white.fm`, while the homeserver can move later without breaking a single identifier.
+I use the apex domain for `server_name` and a subdomain for Synapse. In this example, user identifiers take the form `@alice:example.org`. The homeserver can move later without breaking those identifiers.
 
 ```yaml
-server_name: "white.fm"
-public_baseurl: "https://matrix.white.fm/"
-web_client_location: "https://element.white.fm/"
+server_name: "example.org"
+public_baseurl: "https://matrix.example.org/"
+web_client_location: "https://element.example.org/"
 report_stats: false
 ```
 
@@ -159,13 +159,13 @@ Delegation is what makes that split work. Two documents served from the apex dom
 `/.well-known/matrix/server`:
 
 ```json
-{ "m.server": "matrix.white.fm:443" }
+{ "m.server": "matrix.example.org:443" }
 ```
 
 `/.well-known/matrix/client`:
 
 ```json
-{ "m.homeserver": { "base_url": "https://matrix.white.fm" } }
+{ "m.homeserver": { "base_url": "https://matrix.example.org" } }
 ```
 
 A two-line nginx pod serves those documents from a ConfigMap, while Gateway API routes attach the path prefix to the apex hostname:
@@ -174,15 +174,15 @@ A two-line nginx pod serves those documents from a ConfigMap, while Gateway API 
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: white-fm-root
-  namespace: matrix
+  name: matrix-delegation
+  namespace: example-matrix
 spec:
   parentRefs:
-    - name: main
-      namespace: envoy-gateway-system
-      sectionName: https-root-white-fm
+    - name: web-gateway
+      namespace: gateway-system
+      sectionName: https-apex
   hostnames:
-    - white.fm
+    - example.org
   rules:
     - matches:
         - path:
@@ -219,7 +219,7 @@ initContainers:
 
 The committed ConfigMap holds `${POSTGRES_PASSWORD}`, and the init container substitutes the value at runtime. The rendered file is ephemeral. It never reaches the repository, an image layer, or a persistent volume.
 
-Synapse reads `registration_shared_secret`, `macaroon_secret_key`, `form_secret`, and the OIDC client secret from files in `synapse-secrets`. The pod mounts the signing key separately at `/data/white.fm.signing.key`.
+Synapse reads `registration_shared_secret`, `macaroon_secret_key`, `form_secret`, and the OIDC client secret from mounted files. The pod mounts the signing key separately, at a path such as `/data/example.org.signing.key`.
 
 ## Hardening the Defaults
 
@@ -259,11 +259,11 @@ I keep the distinction clear in my own deployment. OIDC authenticates the *accou
 
 ## Publishing
 
-Only four hostnames reach the public internet through the Cloudflare tunnel and the Envoy Gateway `https-white-fm` listener: `matrix.white.fm` (the homeserver), `element.white.fm` (the client), `webhooks.white.fm` (webhook ingest), and `hookshot.white.fm` (the widget API). Everything else, including the Maubot administrative interface and the alternative clients, is reachable only on `*.internal.white.fm`, resolved by internal DNS. The homeserver route has an extended timeout because federation requests to slow remote servers exceed the gateway default:
+I publish the homeserver, primary web client, webhook ingest, and widget API through a Cloudflare tunnel and Envoy Gateway. I keep administrative interfaces and alternative clients on the private network. The homeserver route has an extended timeout because federation requests to slow remote servers exceed the gateway default:
 
 ```yaml
 hostnames:
-  - matrix.white.fm
+  - matrix.example.org
 rules:
   - backendRefs:
       - name: synapse
@@ -272,7 +272,7 @@ rules:
       request: "90s"
 ```
 
-The namespace declares default-deny ingress and egress, but an `allow-all-egress` policy currently reopens egress for every pod. Ingress allowances cover the cluster ingress path, Prometheus scraping on the three metrics ports, and the specific namespaces that post webhooks in-cluster.
+The namespace declares default-deny policies. I check effective access separately: an allow policy can reopen traffic even when a default-deny policy is present. Ingress exceptions cover gateway traffic, monitoring, and the in-cluster webhook producers.
 
 --------------------------------------------------------
 
@@ -286,9 +286,9 @@ That role now belongs to [Hookshot](https://github.com/matrix-org/matrix-hooksho
 
 ```yaml
 bridge:
-  domain: white.fm
-  url: http://synapse:8008
-  mediaUrl: https://matrix.white.fm
+  domain: example.org
+  url: http://synapse.example-matrix.svc.cluster.local:8008
+  mediaUrl: https://matrix.example.org
   port: 9993
   bindAddress: 0.0.0.0
 
@@ -296,18 +296,18 @@ passFile: /secrets/passkey.pem
 
 generic:
   enabled: true
-  urlPrefix: https://webhooks.white.fm/webhook/
+  urlPrefix: https://hooks.example.org/webhook/
   allowJsTransformationFunctions: true
   waitForComplete: false
 
 cache:
-  redisUri: redis://matrix-redis:6379
+  redisUri: redis://redis.example-matrix.svc.cluster.local:6379
 
 encryption:
   storagePath: /data/encryption
 
 permissions:
-  - actor: white.fm
+  - actor: example.org
     services:
       - service: "*"
         level: admin
@@ -353,8 +353,8 @@ The full script runs inside the Synapse pod, where `127.0.0.1:8008` is the admin
 The result is one line on stdout:
 
 ```sh
-./mkwebhook.sh '!FAYyekTFiXsNeJJlFc:white.fm' fleet
-# https://webhooks.white.fm/webhook/<hook-id>
+./mkwebhook.sh '!fleet-room-id:example.org' fleet
+# https://hooks.example.org/webhook/<hook-id>
 ```
 
 ## Transformation Functions
@@ -391,7 +391,7 @@ The repository files document my transforms, yet they do not control the deploye
 
 I have three paths into the rooms, each with its own trust boundary.
 
-**In-cluster producers** post over plain HTTP to `matrix-hookshot.matrix.svc.cluster.local:9000`, permitted by an explicit NetworkPolicy per source namespace. **External and appliance producers** post over HTTPS to `webhooks.white.fm/webhook/<id>` through the Cloudflare tunnel. **Bots** hold their own access tokens and speak the client-server API directly.
+**In-cluster producers** post over HTTP to the Hookshot service, with a NetworkPolicy for each source namespace. **External and appliance producers** post over HTTPS to a URL of the form `https://hooks.example.org/webhook/<hook-id>` through the Cloudflare tunnel. **Bots** hold their own access tokens and speak the client-server API directly.
 
 | Producer | Path | Room content |
 | --- | --- | --- |
@@ -459,30 +459,30 @@ inhibit_rules:
 
 Two AI agents use the same Matrix encryption as the human users. Hermes has a dedicated home room for direct correspondence. OpenClaw may enter one allowed group room.
 
-Hermes, my personal agent gateway, runs as `@hermes:white.fm`:
+Hermes, my personal agent gateway, has a dedicated Matrix account. These are its settings with example identifiers:
 
 ```yaml
 - name: MATRIX_HOMESERVER
-  value: https://matrix.white.fm
+  value: https://matrix.example.org
 - name: MATRIX_USER_ID
-  value: "@hermes:white.fm"
+  value: "@agent:example.org"
 - name: MATRIX_ENCRYPTION
   value: "true"
 - name: MATRIX_HOME_ROOM
-  value: "!AJjNfrvHsszhSMMsjY:white.fm"
+  value: "!agent-room-id:example.org"
 - name: MATRIX_REQUIRE_MENTION
   value: "true"
 ```
 
-OpenClaw runs as `@jarvis:white.fm` with the same encryption settings and a tighter join policy, using `autoJoin: "allowlist"`, `groupPolicy: "allowlist"`, and `requireMention: true` for the one group room it may enter.
+OpenClaw uses a separate account with the same encryption settings and a tighter join policy. I use `autoJoin: "allowlist"` and `groupPolicy: "allowlist"` for its one permitted group room, with `requireMention: true` for replies.
 
 I learned three consequences of that decision in operation.
 
-**A bot in an encrypted room holds that room's keys.** The bot is a cryptographic device, much like a human user's phone or browser, and its device identity deserves the same protection. Compromising the agent's pod yields plaintext from every room it has joined. Both agents keep their state on a backed-up PVC for that reason. Both also need restrictive egress. The namespace's current `allow-all-egress` policy restores unrestricted egress to every pod.
+**A bot in an encrypted room holds that room's keys.** The bot is a cryptographic device, much like a human user's phone or browser, and its device identity deserves the same protection. Compromising the agent's pod yields plaintext from every room it has joined. Both agents keep their state on a backed-up PVC for that reason. Both also need restrictive egress, which I treat as a separate control from room encryption.
 
 **Mention-gating controls when an agent wakes.** Hermes's home room is reserved for direct conversation, while OpenClaw's `requireMention: true` keeps the agent from replying to every message in its allowed group room. The setting controls cost and keeps machine-generated events from becoming instructions without a person in the loop.
 
-**The filesystem mounts define the agent's practical reach.** I mount the Synology media, books, and downloads exports read-write in Hermes for its file tooling. I leave `/volume1/Personal` out. Anyone who can send Hermes a message through Matrix, Telegram, or iMessage can reach anything I mount into it. Encryption protects the channel. A filesystem handed to something that answers strangers remains exposed.
+**The filesystem mounts define the agent's practical reach.** I mount only storage the agent needs for file work and keep unrelated personal storage outside its reach. Anyone who can direct the agent may be able to reach what I mount. Encryption protects the conversation. Filesystem permissions govern what the agent can read or change.
 
 The [Hermes design](/posts/hermes-encrypted-agent-authority/) deserves its own treatment. Its dedicated encrypted room is part of the control plane.
 
@@ -492,7 +492,7 @@ The [Hermes design](/posts/hermes-encrypted-agent-authority/) deserves its own t
 
 **Hookshot is the encryption boundary in this stack.** TLS protects a webhook request to the gateway. Inside the cluster, some producers use plain HTTP, and the request itself is not end-to-end encrypted. Hookshot receives cleartext, runs the transform, and encrypts as it composes the room event. Message content is unreadable at rest in the homeserver database and to anyone who compromises Synapse. Hookshot can read it. Anyone intercepting the request before it reaches Hookshot can read it too. In-cluster producers using plain HTTP depend entirely on NetworkPolicy for that leg, which is why each source namespace has an explicit policy instead of a blanket allowance.
 
-**A webhook URL is a bearer credential.** Anyone holding `https://webhooks.white.fm/webhook/<id>` can post to that room forever with no additional authentication. These URLs belong in secret management with the same seriousness as an API key. A manifest comment, public repository, or screenshot is an unacceptable place for one. Mine reach the public internet through the Cloudflare tunnel. The URL is the entire access control. Rotation means creating a new hook and updating each producer, which is why I keep the number of producers per hook small.
+**A webhook URL is a bearer credential.** Where the URL is the only authorization, anyone holding it can post to the room until the hook is revoked. These URLs belong in secret management with the same seriousness as an API key. A manifest comment, public repository, or screenshot is an unacceptable place for one. Rotation means creating a new hook and updating each producer, which is why I keep the number of producers per hook small.
 
 **`registration_shared_secret` is an admin-equivalent credential.** It can mint server administrators without any existing account. The webhook script relies on that capability. It should exist only inside the pod, and tooling using it should create a temporary admin, do the work, and erase the account in a `finally` block. Do not keep a standing admin token.
 
