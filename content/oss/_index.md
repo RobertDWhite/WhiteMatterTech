@@ -123,8 +123,11 @@ description: "Open-source projects by Robert D. White / WhiteMatterTech: dashboa
 <ul>
     <li><a href="https://github.com/RobertDWhite/pages-mcp">pages-mcp</a>: a static-site host with an MCP upload tool, so an agent has somewhere to publish (<a href="/posts/pages-mcp/">write-up</a>)</li>
     <li><a href="https://github.com/RobertDWhite/HomeMCPBridge">HomeMCPBridge</a>: a native macOS menu-bar app that exposes HomeKit to MCP clients, with no Homebridge or cloud</li>
+    <li><a href="https://github.com/RobertDWhite/clean-audio-mcp">clean-audio-mcp</a>: builds an "English (Clean)" audio track for movies and TV. Whisper transcribes the dialogue and only the profanity is muted, so music and effects keep playing. Output is Jellyfin sidecar files or a remuxed track.</li>
+    <li><a href="https://github.com/RobertDWhite/action1-mcp">action1-mcp</a>: the Action1 RMM API, covering endpoint inventory, missing patches, vulnerabilities, and software, with confirm-gated update installs, reboots, and scripts</li>
+    <li><a href="https://github.com/RobertDWhite/meerkat-mcp">meerkat-mcp</a>: contacts, notes, activities, reminders, and relationships in the self-hosted Meerkat CRM, a companion to Meerkat iOS</li>
     <li><a href="https://github.com/RobertDWhite/x-mcp">x-mcp</a>: the X API v2 with confirm-first, two-step posting and deliberately no delete tool</li>
-    <li><a href="https://github.com/RobertDWhite/freshrss-mcp">freshrss-mcp</a>, <a href="https://github.com/RobertDWhite/googlenews-mcp">googlenews-mcp</a>, <a href="https://github.com/RobertDWhite/gsc-mcp">gsc-mcp</a>, <a href="https://github.com/RobertDWhite/jetlog-mcp">jetlog-mcp</a>, <a href="https://github.com/RobertDWhite/monica-mcp">monica-mcp</a>: one pattern applied across self-hosted apps (<a href="/posts/mcp-server-fleet/">write-up</a>)</li>
+    <li><a href="https://github.com/RobertDWhite/freshrss-mcp">freshrss-mcp</a>, <a href="https://github.com/RobertDWhite/googlenews-mcp">googlenews-mcp</a>, <a href="https://github.com/RobertDWhite/gsc-mcp">gsc-mcp</a>, <a href="https://github.com/RobertDWhite/jetlog-mcp">jetlog-mcp</a>: one pattern applied across self-hosted apps (<a href="/posts/mcp-server-fleet/">write-up</a>)</li>
 </ul>
 
 <hr>
