@@ -28,9 +28,6 @@ languages:
                 - name: Posts
                   url: posts
                   weight: 5
-                - name: Publications
-                  url: publications/
-                  weight: 6
                 - name: Apps
                   url: apps/
                   weight: 7
@@ -49,12 +46,12 @@ languages:
                 - name: Tags
                   url: tags/
                   weight: 10
-                - name: Categories
-                  url: categories/
-                  weight: 10
+                - name: Publications
+                  url: publications/
+                  weight: 11
                 - name: W3RDW
                   url: https://w3rdw.radio
-                  weight: 10
+                  weight: 12
 
 markup:
   goldmark:
