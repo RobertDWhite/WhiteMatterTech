@@ -37,7 +37,7 @@ cover:
 
 I have been quietly building something i am pretty excited about. The idea started simple enough: i wanted a permanent, always-on radio monitor for 2m. It grew into something considerably larger. Today the stack covers 2m, 70cm, and the full HF spectrum from 3–28 MHz simultaneously: recording, decoding, transcribing, and tagging everything it hears, around the clock, with no manual intervention.
 
-This post is a detailed technical walkthrough of how it works. I will cover the hardware, the recording pipeline, every decoder running against that data, the AI transcription and tagging layer, the ADS-B integration, and the web interface that ties it all together. It runs entirely on Kubernetes via ArgoCD, and the full stack is in [my GitHub repo](https://github.com/RobertDWhite/whitehouse-rke2) under `sdr-research/`.
+This post is a detailed technical walkthrough of how it works. I will cover the hardware, the recording pipeline, every decoder running against that data, the AI transcription and tagging layer, the ADS-B integration, and the web interface that ties it all together. It runs entirely on Kubernetes via ArgoCD, and the full stack is in [my GitHub repo](https://github.com/RobertDWhite/whitehouse-rke2/tree/main/apps/radio/sdr-research) under `apps/radio/sdr-research/`.
 
 ---
 
@@ -318,7 +318,7 @@ FFT waterfall and per-channel signal power metrics sourced from the Prometheus s
 
 ## Infrastructure
 
-The entire stack runs on [RKE2 Kubernetes](https://docs.rke2.io/) with [ArgoCD](https://argo-cd.readthedocs.io/) for GitOps deployment. Every component is defined in YAML in the `sdr-research/` directory of [the repo](https://github.com/RobertDWhite/whitehouse-rke2). Changes are committed to Git; ArgoCD syncs them automatically with `prune: true` and `selfHeal: true`.
+The entire stack runs on [RKE2 Kubernetes](https://docs.rke2.io/) with [ArgoCD](https://argo-cd.readthedocs.io/) for GitOps deployment. Every component is defined in YAML in the `apps/radio/sdr-research/` directory of [the repo](https://github.com/RobertDWhite/whitehouse-rke2/tree/main/apps/radio/sdr-research). Changes are committed to Git; ArgoCD syncs them automatically with `prune: true` and `selfHeal: true`.
 
 Secrets (database credentials, API keys, webhook URLs) are encrypted with [SOPS](https://github.com/getsops/sops) using an age key and decrypted at apply time via [ksops](https://github.com/viaduct-ai/kustomize-sops).
 
@@ -385,7 +385,7 @@ Items that make the setup considerably more reliable.
 
 ## Source Code
 
-The full stack is in [my GitHub repo](https://github.com/RobertDWhite/whitehouse-rke2) under `sdr-research/`. Key files:
+The full stack is in [my GitHub repo](https://github.com/RobertDWhite/whitehouse-rke2/tree/main/apps/radio/sdr-research) under `apps/radio/sdr-research/`. Key files:
 
 - `04-unified-sdr-configmap.yaml`: the complete GNURadio recording script
 - `05-unified-sdr-deployment.yaml`: 2m deployment (Airspy Mini)
@@ -395,7 +395,7 @@ The full stack is in [my GitHub repo](https://github.com/RobertDWhite/whitehouse
 - `30-deployment-api.yaml`: SDR viewer API
 - `32-deployment-ui.yaml`: SDR viewer UI
 
-The web application source is not currently public. If there is interest, i am open to discussing it. Reach out via the channels below.
+The web application source is public too: the FastAPI backend is in [`api/`](https://github.com/RobertDWhite/whitehouse-rke2/tree/main/apps/radio/sdr-research/api), the React UI in [`ui/`](https://github.com/RobertDWhite/whitehouse-rke2/tree/main/apps/radio/sdr-research/ui), and the MCP server in [`mcp/`](https://github.com/RobertDWhite/whitehouse-rke2/tree/main/apps/radio/sdr-research/mcp). It is MIT licensed, and issues and PRs are welcome.
 
 
 ## Related Posts
