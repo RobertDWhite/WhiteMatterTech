@@ -134,7 +134,6 @@ description: "Open-source projects by Robert D. White / WhiteMatterTech: dashboa
 <ul>
     <li><a href="/graflens/">GrafLens</a>: a native iOS viewer for Grafana dashboards, with home screen widgets (<a href="https://github.com/whitematter-tech/graflens">source</a>)</li>
     <li><a href="https://github.com/RobertDWhite/meerkat-ios">Meerkat iOS</a>: a SwiftUI client for the self-hosted Meerkat personal CRM</li>
-    <li><a href="https://github.com/RobertDWhite/cards-reader-ios">Cards Reader</a>: a native reader for a scanned greeting-card archive</li>
 </ul>
 
 <hr>
