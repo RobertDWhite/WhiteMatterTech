@@ -118,6 +118,8 @@ description: "Open-source projects by Robert D. White / WhiteMatterTech: dashboa
 
 <h2>Yoto Hub</h2>
 
+<img src="/oss/yoto-hub.webp" width="1672" height="941" loading="lazy" alt="Illustration of podcast episodes flowing from an RSS feed icon into a set of picture cards, with one card slotted into a small cube-shaped audio player">
+
 <p><strong>A podcast's entire history on Yoto cards, plus player and library management.</strong></p>
 
 <p>Podcast cards on a Yoto player usually show only the latest handful of episodes. Yoto Hub reads the whole feed, splits it into playlists for blank Make Your Own cards, and keeps them current as new episodes come out. Unofficial, and not affiliated with Yoto.</p>
