@@ -107,13 +107,64 @@ The label deliberately omits the episode range. The range on the newest card cha
 **Groups want an image field.** Creating a library group fails without `imageId`, although an empty string is accepted.
 
 --------------------------------------------------------
-# Running It
+# How I Run It
 
 The management page has no login. On my cluster it is reachable only from the internal network. The players need the audio wherever they are, so a separate public hostname routes `GET` and `HEAD` requests under `/m/` and nothing else. The tokens in those addresses are random, and an address works only for an episode in the database.
 
 My cluster runs the public repository directly. The Argo CD application has two sources: the Kubernetes manifests on Yoto Hub's `main` branch, and a directory in my [homelab repository](https://github.com/RobertDWhite/whitehouse-rke2/tree/main/apps/home/yoto) with the hostnames, encrypted secret, and network policy. A release is a tag, a multi-architecture image built by GitHub Actions, and a one-line change to the image version. I also told Argo CD never to prune the storage volume, because losing it would mean signing in again and giving every podcast new cards.
 
-Kubernetes is optional. The repository includes a Docker Compose file, and the [README](https://github.com/RobertDWhite/yoto-hub#readme) covers the Yoto developer client you need to register, the settings, and how to expose only the audio.
+--------------------------------------------------------
+# Run It Yourself
+
+You need a Yoto account, a computer that stays on, and Docker or Kubernetes. The image runs on Intel and ARM machines.
+
+**1. Register a Yoto app.** Create one at [dashboard.yoto.dev](https://dashboard.yoto.dev) as a public client, which has no secret. Add this as an allowed callback URL. It has to match the address you use for the app exactly:
+
+```text
+http://localhost:8080/auth/callback
+```
+
+**2. Get the files.**
+
+```sh
+git clone https://github.com/RobertDWhite/yoto-hub.git
+cd yoto-hub
+cp .env.example .env
+```
+
+**3. Edit `.env`.**
+
+```sh
+YOTO_CLIENT_ID=your-client-id
+APP_BASE_URL=http://localhost:8080
+PUBLIC_BASE_URL=http://192.0.2.10:8080
+```
+
+`APP_BASE_URL` is where you open the management page. `PUBLIC_BASE_URL` is where the players fetch audio, so replace the example with your server's address on the home network. It cannot be `localhost`, because the player would look for the audio on itself.
+
+These values assume you open the page on the same machine that runs it. If you will use another address, change `APP_BASE_URL` and the callback URL together.
+
+**4. Start it.**
+
+```sh
+docker compose up -d
+```
+
+**5. Add a podcast.** Open `APP_BASE_URL`, sign in with Yoto under **Account**, then search for a show or paste its feed URL under **Podcasts**. The new playlists appear in your Yoto library. Link each one to a blank Make Your Own card in the Yoto app, or add it to the Green Button on a fourth-generation player.
+
+**Keep the page private.** Anyone who can open it can control your players and edit your library, so do not forward port 8080 to the internet. To listen away from home, publish only `GET` and `HEAD` requests under `/m/` on a public hostname, and set `PUBLIC_BASE_URL` to that hostname.
+
+**Back up the database.** It is `yoto-hub.db` in the `yoto-hub-data` volume.
+
+**On Kubernetes**, create the namespace and the secret:
+
+```sh
+kubectl create namespace yoto-hub
+kubectl -n yoto-hub create secret generic yoto-hub \
+  --from-literal=YOTO_CLIENT_ID=your-client-id
+```
+
+Then use `deploy/kubernetes` as a Kustomize base and patch in your two addresses. The repository has examples for [Argo CD](https://github.com/RobertDWhite/yoto-hub/blob/main/deploy/examples/argocd-application.yaml) and for [routes that expose only the audio](https://github.com/RobertDWhite/yoto-hub/blob/main/deploy/examples/httproute.yaml). Run a single replica, because the database is SQLite. The [README](https://github.com/RobertDWhite/yoto-hub#readme) lists every setting.
 
 --------------------------------------------------------
 # Limits
