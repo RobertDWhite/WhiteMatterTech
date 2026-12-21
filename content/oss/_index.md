@@ -1,6 +1,6 @@
 ---
 title: "Open Source"
-date: "2026-12-19"
+date: "2026-12-20"
 description: "Open-source projects by Robert D. White / WhiteMatterTech: dashboards, MCP servers, SDR tooling, iOS apps, and homelab infrastructure."
 ---
 
@@ -112,6 +112,25 @@ description: "Open-source projects by Robert D. White / WhiteMatterTech: dashboa
 <p>
     <a href="https://github.com/RobertDWhite/politics-dashboard">Source on GitHub</a> &nbsp;·&nbsp;
     <a href="/posts/politics-dashboard/">Write-up</a>
+</p>
+
+<hr>
+
+<h2>Yoto Hub</h2>
+
+<p><strong>A podcast's entire history on Yoto cards, plus player and library management.</strong></p>
+
+<p>Podcast cards on a Yoto player usually show only the latest handful of episodes. Yoto Hub reads the whole feed, splits it into playlists for blank Make Your Own cards, and keeps them current as new episodes come out. Unofficial, and not affiliated with Yoto.</p>
+
+<ul>
+    <li>Split a show by episode count, by season with its own artwork, or by title rules</li>
+    <li>Save episodes locally or stream them from the publisher on demand</li>
+    <li>Edit cards, icons, and library groups, and control players from the browser</li>
+    <li>Docker Compose or Kubernetes, with a multi-arch image: <code>ghcr.io/robertdwhite/yoto-hub</code></li>
+</ul>
+
+<p>
+    <a href="https://github.com/RobertDWhite/yoto-hub">Source on GitHub</a>
 </p>
 
 <hr>
