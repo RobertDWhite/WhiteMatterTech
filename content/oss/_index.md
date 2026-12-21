@@ -14,6 +14,8 @@ description: "Open-source projects by Robert D. White / WhiteMatterTech: dashboa
 
 <h2>TallyOS</h2>
 
+<img src="/oss/tallyos.webp" width="1400" height="788" style="height:auto" loading="lazy" alt="Illustration of a stack of coins and a receipt with a chart beside a toy cash register showing a house">
+
 <p><strong>Self-hosted personal finance for one household.</strong> <em>Private beta. Source release coming.</em></p>
 
 <p>Track balances, budget, review transactions, match Amazon purchases, and compare card rewards from the web or iOS. Start with manual accounts, OFX/QFX statements, or a Copilot CSV. Bank sync, email, browser capture, and model integrations are all optional.</p>
@@ -31,6 +33,8 @@ description: "Open-source projects by Robert D. White / WhiteMatterTech: dashboa
 <hr>
 
 <h2>SDR Research Stack</h2>
+
+<img src="/oss/sdr-research-stack.webp" width="1400" height="788" style="height:auto" loading="lazy" alt="Illustration of aircraft and ship signals reaching a dish antenna that feeds a radio with a waterfall display">
 
 <p><strong>An always-on, multi-band radio intelligence platform on Kubernetes.</strong></p>
 
@@ -53,6 +57,8 @@ description: "Open-source projects by Robert D. White / WhiteMatterTech: dashboa
 
 <h2>Astronomy</h2>
 
+<img src="/oss/astronomy.webp" width="1400" height="788" style="height:auto" loading="lazy" alt="Illustration of a telescope pointed at a view of the sun, an aurora, and a space station above Earth">
+
 <p><strong>An astronomy and space-weather dashboard.</strong></p>
 
 <p>A FastAPI backend that aggregates NASA, NOAA space-weather, ISS, and launch feeds, with a React + Vite frontend. CI publishes multi-arch container images on every push.</p>
@@ -70,6 +76,8 @@ description: "Open-source projects by Robert D. White / WhiteMatterTech: dashboa
 <hr>
 
 <h2>Congress Trades</h2>
+
+<img src="/oss/congress-trades.webp" width="1400" height="788" style="height:auto" loading="lazy" alt="Illustration of paper filings flowing from a domed capitol building into a bar chart">
 
 <p><strong>A tracker for every congressional (and presidential) stock disclosure.</strong></p>
 
@@ -92,6 +100,8 @@ description: "Open-source projects by Robert D. White / WhiteMatterTech: dashboa
 
 <h2>Weather Dashboard</h2>
 
+<img src="/oss/weather-dashboard.webp" width="1400" height="788" style="height:auto" loading="lazy" alt="Illustration of a tabletop console showing sun, a thunderstorm, and a radar sweep">
+
 <p><strong>A self-hosted, NWS-grade weather operations console.</strong></p>
 
 <p>Built entirely on free public data: the National Weather Service API, NOAA SPC, AviationWeather Center, NDBC marine, USGS earthquakes, and radar mosaics. Runs in a browser, on a kiosk, or on a TV.</p>
@@ -104,6 +114,8 @@ description: "Open-source projects by Robert D. White / WhiteMatterTech: dashboa
 <hr>
 
 <h2>Politics Dashboard</h2>
+
+<img src="/oss/politics-dashboard.webp" width="1400" height="788" style="height:auto" loading="lazy" alt="Illustration of several newspapers condensed into a single summary page">
 
 <p><strong>A self-hosted, AI-summarized news and X feed reader.</strong></p>
 
@@ -132,12 +144,15 @@ description: "Open-source projects by Robert D. White / WhiteMatterTech: dashboa
 </ul>
 
 <p>
-    <a href="https://github.com/RobertDWhite/yoto-hub">Source on GitHub</a>
+    <a href="https://github.com/RobertDWhite/yoto-hub">Source on GitHub</a> &nbsp;·&nbsp;
+    <a href="/posts/yoto-hub-podcast-history/">Write-up</a>
 </p>
 
 <hr>
 
 <h2>MCP Servers</h2>
+
+<img src="/oss/mcp-servers.webp" width="1400" height="788" style="height:auto" loading="lazy" alt="Illustration of a small hub cabled to audio, calendar, contacts, and home apps">
 
 <p><strong>Model Context Protocol servers that give AI assistants access to self-hosted apps.</strong></p>
 
@@ -155,6 +170,8 @@ description: "Open-source projects by Robert D. White / WhiteMatterTech: dashboa
 
 <h2>iOS Apps</h2>
 
+<img src="/oss/ios-apps.webp" width="1400" height="788" style="height:auto" loading="lazy" alt="Illustration of a phone on a stand showing charts and a list of contacts">
+
 <ul>
     <li><a href="/graflens/">GrafLens</a>: a native iOS viewer for Grafana dashboards, with home screen widgets (<a href="https://github.com/whitematter-tech/graflens">source</a>)</li>
     <li><a href="https://github.com/RobertDWhite/meerkat-ios">Meerkat iOS</a>: a SwiftUI client for the self-hosted Meerkat personal CRM</li>
@@ -163,6 +180,8 @@ description: "Open-source projects by Robert D. White / WhiteMatterTech: dashboa
 <hr>
 
 <h2>Infrastructure</h2>
+
+<img src="/oss/infrastructure.webp" width="1400" height="788" style="height:auto" loading="lazy" alt="Illustration of a branching commit graph sending packages to a server rack inside a house">
 
 <ul>
     <li><a href="https://github.com/RobertDWhite/whitehouse-rke2">whitehouse-rke2</a>: the GitOps monorepo for my RKE2 Kubernetes cluster, covering ArgoCD, Envoy Gateway, SOPS, and every app above</li>
@@ -174,6 +193,8 @@ description: "Open-source projects by Robert D. White / WhiteMatterTech: dashboa
 <hr>
 
 <h2>Home &amp; Hardware</h2>
+
+<img src="/oss/home-hardware.webp" width="1400" height="788" style="height:auto" loading="lazy" alt="Illustration of a light bulb shifting from warm to cool between sun and moon, beside a circuit board and sensor">
 
 <ul>
     <li><a href="https://github.com/RobertDWhite/hue_circadian_lighting_bridge">hue_circadian_lighting_bridge</a>: syncs Circadian Lighting values into Hue scenes from Home Assistant (<a href="/posts/live-better-with-circadian-lighting/">write-up</a>)</li>
