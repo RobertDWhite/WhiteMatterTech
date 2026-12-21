@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1268" viewBox="0 0 700 1268" role="img" aria-labelledby="title description">
+  <title id="title">Clean-audio pipeline from FileBot to Jellyfin</title>
+  <desc id="description">FileBot moves a film into the library. A log watcher posts the event to n8n, which starts a clean-audio dry run. clean-audio extracts the dialogue and checks its duration, transcribes it with faster-whisper large-v3-turbo on a GB10 GPU, and matches words against tiered lists with a subtitle cross-check. n8n posts the report to Matrix with a signed Write link. A confirmed write gates the centre channel, encodes E-AC-3 sidecars, and Jellyfin lists them as extra audio tracks.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #1c292b; }
+      .head { font-size: 27px; font-weight: 700; }
+      .body { font-size: 20px; fill: #34484b; }
+      .key { font-size: 16px; font-weight: 700; letter-spacing: 2px; fill: #28645c; }
+      .keyd { font-size: 16px; font-weight: 700; letter-spacing: 2px; fill: #85582f; }
+      .node { fill: #fbfefd; stroke: #8cafa8; stroke-width: 2; }
+      .noded { fill: #fdf8f1; stroke: #c49a6c; stroke-width: 2; }
+      .line { fill: none; stroke: #28645c; stroke-width: 3; stroke-linecap: round; }
+      .next { fill: none; stroke: #85582f; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 7 7; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#28645c"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#85582f"/></marker>
+  </defs>
+  <rect x="0" y="0" width="700" height="1268" rx="28" fill="#eef4f1"/>
+  <rect class="node" x="40" y="30" width="620" height="104" rx="16"/>
+  <text class="key" x="64" y="58">FILEBOT</text>
+  <text class="head" x="64" y="92">AMC moves the film</text>
+  <text class="body" x="64" y="120">Writes [MOVE] to amc.log</text>
+  <path class="line" d="M350.0 137 V163" marker-end="url(#a)"/>
+  <rect class="node" x="40" y="168" width="620" height="104" rx="16"/>
+  <text class="key" x="64" y="196">WATCHER</text>
+  <text class="head" x="64" y="230">filebot-watch sidecar</text>
+  <text class="body" x="64" y="258">Tails the log, queues, POSTs the event</text>
+  <path class="line" d="M350.0 275 V301" marker-end="url(#a)"/>
+  <rect class="node" x="40" y="306" width="620" height="104" rx="16"/>
+  <text class="key" x="64" y="334">N8N</text>
+  <text class="head" x="64" y="368">mediaFilebotEvt1</text>
+  <text class="body" x="64" y="396">clean_start dry_run=true, polls every 3 min</text>
+  <path class="line" d="M350.0 413 V439" marker-end="url(#a)"/>
+  <rect class="node" x="40" y="444" width="620" height="104" rx="16"/>
+  <text class="key" x="64" y="472">CLEAN-AUDIO</text>
+  <text class="head" x="64" y="506">Extract and verify audio</text>
+  <text class="body" x="64" y="534">16 kHz FLAC, duration within 2 s</text>
+  <path class="line" d="M350.0 551 V577" marker-end="url(#a)"/>
+  <rect class="node" x="40" y="582" width="620" height="104" rx="16"/>
+  <text class="key" x="64" y="610">WHISPER</text>
+  <text class="head" x="64" y="644">faster-whisper large-v3-turbo</text>
+  <text class="body" x="64" y="672">speaches on the GB10 GPU, fp16, word timestamps</text>
+  <path class="line" d="M350.0 689 V715" marker-end="url(#a)"/>
+  <rect class="node" x="40" y="720" width="620" height="104" rx="16"/>
+  <text class="key" x="64" y="748">MATCH</text>
+  <text class="head" x="64" y="782">Tiered regex + subtitle rescue</text>
+  <text class="body" x="64" y="810">Re-prompts Whisper on cues it missed</text>
+  <path class="line" d="M350.0 827 V853" marker-end="url(#a)"/>
+  <rect class="noded" x="40" y="858" width="620" height="104" rx="16"/>
+  <text class="keyd" x="64" y="886">MATRIX</text>
+  <text class="head" x="64" y="920">Report + signed Write link</text>
+  <text class="body" x="64" y="948">HMAC-SHA256, 48 h expiry, GET confirm, POST act</text>
+  <path class="next" d="M350.0 965 V991" marker-end="url(#b)"/>
+  <rect class="node" x="40" y="996" width="620" height="104" rx="16"/>
+  <text class="key" x="64" y="1024">RENDER</text>
+  <text class="head" x="64" y="1058">Gate FC in 10 ms frames</text>
+  <text class="body" x="64" y="1086">E-AC-3 via ffmpeg, mkvmerge --sync, ffprobe check</text>
+  <path class="line" d="M350.0 1103 V1129" marker-end="url(#a)"/>
+  <rect class="node" x="40" y="1134" width="620" height="104" rx="16"/>
+  <text class="key" x="64" y="1162">JELLYFIN</text>
+  <text class="head" x="64" y="1196">Extra audio tracks</text>
+  <text class="body" x="64" y="1224">.en.Clean.mka and .en.Clean-Light.mka</text>
+</svg>
