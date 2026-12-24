@@ -1,0 +1,5 @@
+# Fediverse discovery: handles are @user@whitematter.tech, the Mastodon
+# server lives at mastodon.whitematter.tech. Query strings pass through.
+/.well-known/webfinger  https://mastodon.whitematter.tech/.well-known/webfinger  301
+/.well-known/host-meta  https://mastodon.whitematter.tech/.well-known/host-meta  301
+/.well-known/nodeinfo   https://mastodon.whitematter.tech/.well-known/nodeinfo   301
