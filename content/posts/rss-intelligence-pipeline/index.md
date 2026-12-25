@@ -21,6 +21,7 @@ aliases:
   - /2026/rss-intelligence-pipeline
 cover:
   image: "cover.png"
+  relative: true
 ---
 
 --------------------------------------------------

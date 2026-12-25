@@ -19,7 +19,7 @@ cover:
     image: "/posts/graflens/graflens-icon.png"
     alt: "GrafLens App Icon"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/graflens/graflens
     - /2026/graflens

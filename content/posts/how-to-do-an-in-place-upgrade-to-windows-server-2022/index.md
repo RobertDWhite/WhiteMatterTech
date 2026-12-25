@@ -14,7 +14,7 @@ cover:
     image: "/posts/how-to-do-an-in-place-upgrade-to-windows-server-2022/how-to-do-an-in-place-upgrade-to-windows-server-2022.jpg"
     alt: "Windows Server 2022 Logo"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/how-to-do-an-in-place-upgrade-to-windows-server-2022/how-to-do-an-in-place-upgrade-to-windows-server-2022/
     - /2021/how-to-do-an-in-place-upgrade-to-windows-server-2022/

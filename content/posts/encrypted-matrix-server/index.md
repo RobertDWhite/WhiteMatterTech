@@ -15,7 +15,7 @@ cover:
     image: "posts/encrypted-matrix-server/splash.jpg"
     alt: "Matrix Server Logo"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/encrypted-matrix-server/coffee-gear/
     - /2023/encrypted-matrix-server/

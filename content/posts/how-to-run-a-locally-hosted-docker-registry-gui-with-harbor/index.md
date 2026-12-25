@@ -13,7 +13,7 @@ cover:
     image: "/posts/how-to-run-a-locally-hosted-docker-registry-gui-with-harbor/harbor.png"
     alt: "Harbor Logo"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/how-to-run-a-locally-hosted-docker-registry-gui-with-harbor/how-to-run-a-locally-hosted-docker-registry-gui-with-harbor
     - /2021/how-to-run-a-locally-hosted-docker-registry-gui-with-harbor/

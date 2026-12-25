@@ -20,7 +20,7 @@ cover:
     image: "/posts/https-for-homelab-internal-resources/logo.jpg"
     alt: "OSSIM Logo"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/https-for-homelab-internal-resources/https-for-homelab-internal-resources
     - /2022/https-for-homelab-internal-resources

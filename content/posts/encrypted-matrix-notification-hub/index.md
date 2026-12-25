@@ -22,6 +22,7 @@ aliases:
   - /2026/encrypted-matrix-notification-hub
 cover:
   image: "cover.png"
+  relative: true
   alt: "A central encrypted Matrix room receiving sealed notifications from a dark network of machine nodes"
 ---
 

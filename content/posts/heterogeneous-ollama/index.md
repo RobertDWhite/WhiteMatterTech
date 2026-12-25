@@ -21,6 +21,7 @@ aliases:
   - /2026/heterogeneous-ollama
 cover:
   image: "cover.png"
+  relative: true
 ---
 
 --------------------------------------------------

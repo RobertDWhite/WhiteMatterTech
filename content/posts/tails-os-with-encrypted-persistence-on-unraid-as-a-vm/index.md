@@ -15,7 +15,7 @@ cover:
     image: "/posts/tails-os-with-encrypted-persistence-on-unraid-as-a-vm/tailsunraid.png"
     alt: "Tails + Unraid Logo"
     caption: "<text>"
-    relative: true
+    relative: false
 ---
 
 This post will show you how to run Tails OS as a VM with the Persistence feature enabled.

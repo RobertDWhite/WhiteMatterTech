@@ -16,7 +16,7 @@ cover:
     image: "/posts/hosting-your-own-site-with-traefik-and-wordpress/header_hosting-your-own-site-with-traefik-and-wordpress_main.jpg"
     alt: "Docker, Wordpress, & Traefik"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/hosting-your-own-site-with-traefik-and-wordpress/hosting-your-own-site-with-traefik-and-wordpress/
     - /2021/hosting-your-own-site-with-traefik-and-wordpress/

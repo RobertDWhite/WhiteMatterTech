@@ -3,6 +3,7 @@ title: "Hermes: Encrypted Conversation, Deliberate Authority"
 date: "2026-08-31"
 cover:
   image: "cover.png"
+  relative: true
   alt: "An abstract encrypted agent, linked through controlled gateways to local infrastructure services."
 categories:
   - "ai"

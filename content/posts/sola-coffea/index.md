@@ -18,7 +18,7 @@ cover:
     image: "/posts/sola-coffea/sola-coffea-icon.png"
     alt: "Sola Coffea App Icon"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/sola-coffea/sola-coffea
     - /2026/sola-coffea

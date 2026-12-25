@@ -15,7 +15,7 @@ cover:
     image: "/posts/how-to-connect-to-your-unifi-dream-machine-or-unvr-with-ssl-from-lets-encrypt/header_how-to-connect-to-your-unifi-dream-machine-or-unvr-with-ssl-from-lets-encrypt.png"
     alt: "SSL Error Screenshot"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/how-to-connect-to-your-unifi-dream-machine-or-unvr-with-ssl-from-lets-encrypt/how-to-connect-to-your-unifi-dream-machine-or-unvr-with-ssl-from-lets-encrypt/
     - /2021/how-to-connect-to-your-unifi-dream-machine-or-unvr-with-ssl-from-lets-encrypt/

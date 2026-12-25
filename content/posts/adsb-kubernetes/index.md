@@ -15,7 +15,7 @@ cover:
   image: "/posts/adsb/adsb.png"
   alt: "ADSB"
   caption: "<text>"
-  relative: true
+  relative: false
 aliases:
   - /posts/adsb-kubernetes/adsb/
   - /2026/adsb/

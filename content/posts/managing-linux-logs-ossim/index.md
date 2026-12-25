@@ -15,7 +15,7 @@ cover:
     image: "/posts/managing-linux-logs-ossim/ossim.png"
     alt: "OSSIM Logo"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/managing-linux-logs-ossim/managing-linux-logs-ossim
     - /2022/managing-linux-logs-ossim

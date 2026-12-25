@@ -13,7 +13,7 @@ cover:
     image: "/posts/usability-evaluations-findability/usability-evaluations-findability.jpg"
     alt: "Usability Graphic"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/usability-evaluations-findability/usability-evaluations-findability
     - /2022/usability-evaluations-findability

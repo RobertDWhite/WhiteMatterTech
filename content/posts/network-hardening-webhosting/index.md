@@ -16,7 +16,7 @@ cover:
     image: "/posts/network-hardening-webhosting/network-hardening-webhosting.jpg"
     alt: "Image of Lock"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/network-hardening-webhosting/network-hardening-webhosting
     - /2021/network-hardening-webhosting

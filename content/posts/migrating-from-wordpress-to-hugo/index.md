@@ -13,7 +13,7 @@ cover:
     image: "/posts/migrating-from-wordpress-to-hugo/wordpress_to_hugo.png"
     alt: "WP->Hugo"
     caption: "<text>"
-    relative: true
+    relative: false
 ---
 # Introduction
 When I initially began posting publicly on this site, my goal was to be able to host my site fully with Docker for containerization. I hadn't experienced any other decent blogging platform besides WordPress at the time, and I was bent on getting WordPress self-hosted with Docker.

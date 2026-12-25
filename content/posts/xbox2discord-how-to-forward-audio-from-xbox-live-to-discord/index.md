@@ -10,7 +10,7 @@ cover:
     image: "/posts/xbox2discord-how-to-forward-audio-from-xbox-live-to-discord/xbox2discord-how-to-forward-audio-from-xbox-live-to-discord.jpg"
     alt: "XBOX + Discord Logo"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/xbox2discord-how-to-forward-audio-from-xbox-live-to-discord
     - /2022/xbox2discord-how-to-forward-audio-from-xbox-live-to-discord

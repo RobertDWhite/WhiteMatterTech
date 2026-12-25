@@ -16,7 +16,7 @@ cover:
     image: "/posts/run-graylog-with-docker-compose-on-unraid/graylog-and-unraid.png"
     alt: "Graylog & Unraid Logo"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/run-graylog-with-docker-compose-on-unraid/run-graylog-with-docker-compose-on-unraid
     - /2022/run-graylog-with-docker-compose-on-unraid

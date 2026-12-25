@@ -8,6 +8,7 @@ ShowPostNavLinks: false
 ShowWordCount: false
 cover:
   image: "cover.png"
+  relative: true
 ---
 
 --------------------------------------------------

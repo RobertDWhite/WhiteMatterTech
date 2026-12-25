@@ -18,7 +18,7 @@ cover:
     image: "/posts/cloudflare-tunneling/logo.png"
     alt: "Cloudflare Tunnel"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/cloudflare-tunneling/cloudflare-tunneling
     - /2022/cloudflare-tunneling

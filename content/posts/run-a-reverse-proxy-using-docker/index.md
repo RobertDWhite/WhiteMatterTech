@@ -15,7 +15,7 @@ cover:
     image: "/posts/run-a-reverse-proxy-using-docker/run-a-reverse-proxy-using-docker.png"
     alt: "NPM Logo"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/run-a-reverse-proxy-using-docker/run-a-reverse-proxy-using-docker
     - /2021/run-a-reverse-proxy-using-docker

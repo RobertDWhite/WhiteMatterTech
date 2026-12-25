@@ -11,7 +11,7 @@ cover:
     image: "posts/digital-transformation/main.jpg"
     alt: "Digital Transformation"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/digital-transformation/digital-transformation/
     - /2023/digital-transformation/

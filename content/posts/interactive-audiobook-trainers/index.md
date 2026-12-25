@@ -20,7 +20,7 @@ cover:
     image: "/posts/interactive-audiobook-trainers/images/library-hub.png"
     alt: "A dark card grid linking seven audiobook trainers"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/interactive-audiobook-trainers/interactive-audiobook-trainers
     - /2026/interactive-audiobook-trainers

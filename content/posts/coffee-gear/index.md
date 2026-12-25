@@ -10,7 +10,7 @@ cover:
     image: "posts/coffee-gear/header_coffee-gear.jpg"
     alt: "Coffee Next to Laptop"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/coffee-gear/coffee-gear/
     - /2021/coffee-gear/

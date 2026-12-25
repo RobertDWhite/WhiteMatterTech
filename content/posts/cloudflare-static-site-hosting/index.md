@@ -14,7 +14,7 @@ cover:
     image: "/posts/cloudflare-static-site-hosting/logo.png"
     alt: "OSSIM Logo"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/cloudflare-static-site-hosting/cloudflare-static-site-hosting
     - /2022/cloudflare-static-site-hosting

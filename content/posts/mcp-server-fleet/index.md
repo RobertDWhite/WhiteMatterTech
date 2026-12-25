@@ -19,6 +19,7 @@ aliases:
   - /2026/mcp-server-fleet
 cover:
   image: "cover.png"
+  relative: true
   alt: "A central MCP gateway connecting an AI client to self-hosted application services"
 ---
 

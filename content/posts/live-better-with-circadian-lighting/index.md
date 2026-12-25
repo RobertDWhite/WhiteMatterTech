@@ -13,7 +13,7 @@ cover:
     image: "/posts/live-better-with-circadian-lighting/live-better-with-circadian-lighting.jpg"
     alt: "Circadian Rhythm Graphic"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/live-better-with-circadian-lighting/live-better-with-circadian-lighting
     - /2021/live-better-with-circadian-lighting

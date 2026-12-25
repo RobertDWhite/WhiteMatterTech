@@ -21,6 +21,7 @@ aliases:
   - /2026/doorbell-face-greeting
 cover:
   image: "cover-v2.png"
+  relative: true
   alt: "Matte house cutaway explaining recognized and unknown visitor greetings, indoor announcements from 8:30 AM to 9:00 PM, and the approach, recognition, and ring sequence."
 ---
 

@@ -14,7 +14,7 @@ cover:
     image: "/posts/how-to-route-any-docker-container-through-vpn-in-unraid/how-to-route-any-docker-container-through-vpn-in-unraid.png"
     alt: "Docker VPN Graphic"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/how-to-route-any-docker-container-through-vpn-in-unraid/how-to-route-any-docker-container-through-vpn-in-unraid/
     - /2021/how-to-route-any-docker-container-through-vpn-in-unraid/

@@ -13,7 +13,7 @@ cover:
     image: "/posts/run-dockerized-macos-on-unraid/dockermac.jpg"
     alt: "Dockerized MacOS"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/run-dockerized-macos-on-unraid/run-dockerized-macos-on-unraid
     - /2022/run-dockerized-macos-on-unraid

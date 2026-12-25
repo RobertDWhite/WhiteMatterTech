@@ -24,6 +24,7 @@ aliases:
   - /2026/doorbell-face-greeting-tutorial
 cover:
   image: "cover.png"
+  relative: true
   alt: "Matte illustration of photo enrollment and live doorbell recognition, with a cached face match triggering speaker announcements."
 ---
 

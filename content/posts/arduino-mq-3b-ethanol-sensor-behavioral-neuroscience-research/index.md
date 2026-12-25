@@ -15,7 +15,7 @@ cover:
     image: "/posts/arduino-mq-3b-ethanol-sensor-behavioral-neuroscience-research/images/IMG_0825-min-768x1024.jpeg"
     alt: "Image of Completed Sensor"
 #   caption: "Completed Sensor with Readout: Volts = 4.91"
-    relative: true
+    relative: false
 aliases:
     - /posts/arduino-mq-3b-ethanol-sensor-behavioral-neuroscience-research/arduino-mq-3b-ethanol-sensor-behavioral-neuroscience-research/
     - /2021/arduino-mq-3b-ethanol-sensor-behavioral-neuroscience-research/

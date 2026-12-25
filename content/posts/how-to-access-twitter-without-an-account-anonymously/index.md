@@ -15,7 +15,7 @@ cover:
     image: "/posts/how-to-access-twitter-without-an-account-anonymously/header_how-to-access-twitter-without-an-account-anonymously.jpg"
     alt: "Twitter Icon"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/how-to-access-twitter-without-an-account-anonymously/how-to-access-twitter-without-an-account-anonymously/
     - /2021/how-to-access-twitter-without-an-account-anonymously/

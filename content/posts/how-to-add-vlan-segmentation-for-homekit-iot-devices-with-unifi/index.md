@@ -16,7 +16,7 @@ cover:
     image: "/posts/how-to-add-vlan-segmentation-for-homekit-iot-devices-with-unifi/header_how-to-add-vlan-segmentation-for-homekit-iot-devices-with-unifi.jpg"
     alt: "IoT Graphic"
     caption: "<text>"
-    relative: true
+    relative: false
 aliases:
     - /posts/how-to-add-vlan-segmentation-for-homekit-iot-devices-with-unifi/how-to-add-vlan-segmentation-for-homekit-iot-devices-with-unifi
     - /2021/how-to-add-vlan-segmentation-for-homekit-iot-devices-with-unifi/
